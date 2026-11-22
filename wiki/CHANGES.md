@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-22
+
+- [2.35.1] Bug fix in `bajo.readConfig()`
+
 ## 2026-11-20
 
 - [2.35.0] Add `lib.mimeTypes` to the library

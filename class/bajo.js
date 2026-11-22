@@ -864,7 +864,7 @@ class Bajo extends Plugin {
       return await output(await item.readHandler.call(this.app[item.ns], file, readOpts))
     }
     const formats = this.app.getConfigFormats(true)
-    const item = pattern ?? `${fname}.{${formats.join(',')}}`
+    const item = pattern ?? `${fname}.${formats.length === 1 ? formats[0] : `{${formats.join(',')}}`}`
     const files = await fastGlob(item, globOpts ?? {})
     if (files.length === 0) {
       if (!ignoreError) throw this.error('noConfigFileFound', { code: 'BAJO_CONFIG_FILE_NOT_FOUND' })
