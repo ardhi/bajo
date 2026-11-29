@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29
+
+- [2.36.0] Add `relativeTime` plugin for `dayjs`
+
 ## 2026-11-22
 
 - [2.35.1] Bug fix in `bajo.readConfig()`

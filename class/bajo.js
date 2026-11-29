@@ -501,6 +501,7 @@ class Bajo extends Plugin {
   format = (value, type, options = {}) => {
     const { intl } = cloneDeep(this.config)
     const { emptyValue = intl.emptyValue } = options
+    const { dayjs } = this.app.lib
     const lang = options.lang ?? this.config.lang
     options.formatter = options.formatter ?? {}
     options.withUnit = options.withUnit ?? true
@@ -521,6 +522,10 @@ class Bajo extends Plugin {
       return field ? this.formatByField(field, value, type, options) : new Intl.NumberFormat(lang, setting).format(value)
     }
     if (['datetime', 'date'].includes(type)) {
+      if (options.relative) {
+        const relative = options.relative === true ? 'to' : options.relative
+        return dayjs()[relative](dayjs(value))
+      }
       const setting = defaultsDeep(options.formatter[type], intl.formatter[type])
       setting.timeZone = setting.timeZone ?? options.timeZone ?? intl.timeZone
       return new Intl.DateTimeFormat(lang, setting).format(new Date(value))
