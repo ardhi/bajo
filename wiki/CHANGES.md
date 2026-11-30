@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-11-30
+
+- [2.37.0] Add `relativeTime` plugin for `dayjs`
+- [2.37.0] `format()` for `datetime` data type now supports `relative` options
+
 ## 2026-11-29
 
 - [2.36.0] Add `relativeTime` plugin for `dayjs`

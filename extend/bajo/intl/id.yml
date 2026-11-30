@@ -200,3 +200,4 @@ createOneNow: Buat sekarang? (y/n)
 nA: T/T
 unknown: Tidak Dikenal
 pluginNoAppletSupport%s: Plugin '%s' tidak mendukung mode applet
+failedToLoadDayjsLocale%s: Gagal memuat locale Dayjs '%s'

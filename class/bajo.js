@@ -523,8 +523,8 @@ class Bajo extends Plugin {
     }
     if (['datetime', 'date'].includes(type)) {
       if (options.relative) {
-        const relative = options.relative === true ? 'to' : options.relative
-        return dayjs()[relative](dayjs(value))
+        const relative = options.relative === true ? 'fromNow' : options.relative
+        return dayjs(value).locale(lang)[relative]()
       }
       const setting = defaultsDeep(options.formatter[type], intl.formatter[type])
       setting.timeZone = setting.timeZone ?? options.timeZone ?? intl.timeZone
