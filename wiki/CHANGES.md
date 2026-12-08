@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-08
+
+- [2.38.0] Add `config.intl.formatter.period`
+- [2.38.0] Add relevant formatter function for it
+
 ## 2026-11-30
 
 - [2.37.0] Add `relativeTime` plugin for `dayjs`

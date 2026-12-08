@@ -1,6 +1,6 @@
 {
   "name": "bajo",
-  "version": "2.37.0",
+  "version": "2.38.0",
   "description": "The ultimate framework for whipping up massive apps in no time",
   "main": "index.js",
   "scripts": {

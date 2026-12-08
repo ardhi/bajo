@@ -535,6 +535,11 @@ class Bajo extends Plugin {
       setting.timeZone = setting.timeZone ?? options.timeZone ?? intl.timeZone
       return new Intl.DateTimeFormat(lang, setting).format(new Date(`1970-01-01T${value}Z`))
     }
+    if (['period'].includes(type)) {
+      const setting = defaultsDeep(options.formatter[type], intl.formatter[type])
+      setting.timeZone = setting.timeZone ?? options.timeZone ?? intl.timeZone
+      return new Intl.DateTimeFormat(lang, setting).format(new Date(`${value}-01T00:00:00Z`))
+    }
     if (['array'].includes(type)) return value.join(', ')
     if (['object'].includes(type)) return JSON.stringify(value)
     if (['boolean'].includes(type) && isSet(value)) return value ? this.t('true', { lang }) : this.t('false', { lang })
