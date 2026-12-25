@@ -518,7 +518,7 @@ class Bajo extends Plugin {
       value = ['integer', 'smallint'].includes(type) ? parseInt(Math.round(value)) : parseFloat(value)
       if (isNaN(value)) return emptyValue
       const setting = defaultsDeep(options.formatter[type], intl.formatter[type])
-      const field = formatterFieldMap[options.field]
+      const field = formatterFieldMap[options.sourceField ?? options.field]
       return field ? this.formatByField(field, value, type, options) : new Intl.NumberFormat(lang, setting).format(value)
     }
     if (['datetime', 'date'].includes(type)) {
